@@ -1,12 +1,97 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Counter App</title>
-  </head>
-  <body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Counter - React App</title>
+    <!-- Load React and Babel from CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        :root {
+            font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+            color-scheme: dark;
+            background-color: #242424;
+            color: rgba(255, 255, 255, 0.87);
+        }
+        body {
+            margin: 0;
+            display: flex;
+            place-items: center;
+            min-height: 100vh;
+            justify-content: center;
+            text-align: center;
+        }
+        .counter-container {
+            background-color: #1a1a1a;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .counter-display h1 {
+            font-size: 4rem;
+            margin: 0;
+            color: #646cff;
+        }
+        .counter-controls {
+            display: flex;
+            gap: 1rem;
+        }
+        button {
+            padding: 0.6em 1.2em;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            background-color: #242424;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            transition: border-color 0.25s;
+        }
+        button:hover {
+            border-color: #646cff;
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const Counter = () => {
+            const [count, setCount] = useState(0);
+
+            const increment = () => setCount(prev => prev + 1);
+            const decrement = () => {
+                if (count > 0) setCount(prev => prev - 1);
+            };
+            const reset = () => setCount(0);
+
+            return (
+                <div className="counter-container">
+                    <h2>React Counter App</h2>
+                    <div className="counter-display">
+                        <h1>{count}</h1>
+                    </div>
+                    <div className="counter-controls">
+                        <button onClick={decrement} disabled={count === 0}>Decrement</button>
+                        <button onClick={reset}>Reset</button>
+                        <button onClick={increment}>Increment</button>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<Counter />);
+    </script>
+</body>
 </html>
